@@ -1,0 +1,48 @@
+{
+  "name": "Overleaf",
+  "package": "xyz.mxue.overleaf",
+  "description": "Overleaf是一款开源的在线实时协作 LaTeX 编辑器。",
+  "homepage": "https://github.com/overleaf/overleaf",
+  "author": "overleaf",
+  "app_features": [],
+  "subdomain": "overleaf",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "sharelatex_80_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_sharelatex_sharelatex": {
+    "originalImage": "sharelatex/sharelatex",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/sharelatex/sharelatex:3046aa526f5816c5",
+    "timestamp": "2025-03-08T12:42:49.631Z"
+  },
+  "sharelatex_volume_/var/lib/overleaf_action": "emptyDir",
+  "sharelatex_volume_/var/lib/overleaf_location": "app_data",
+  "image_mongo_6.0": {
+    "originalImage": "mongo:6.0",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/mongo:024d7077da98d6ff",
+    "timestamp": "2025-03-08T12:43:30.977Z"
+  },
+  "mongo_volume_/data/db_action": "emptyDir",
+  "mongo_volume_/data/db_location": "app_data",
+  "mongo_volume_/docker-entrypoint-initdb.d/mongodb-init-replica-set.js_action": "emptyDir",
+  "mongo_volume_/docker-entrypoint-initdb.d/mongodb-init-replica-set.js_location": "app_data",
+  "image_redis_6.2": {
+    "originalImage": "redis:6.2",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/redis:06fd428dff5ba6ea",
+    "timestamp": "2025-03-08T12:46:11.359Z"
+  },
+  "redis_volume_/data_action": "emptyDir",
+  "redis_volume_/data_location": "app_data"
+}

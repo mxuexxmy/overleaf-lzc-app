@@ -1,0 +1,50 @@
+lzc-sdk-version: "0.1"
+name: Overleaf
+package: xyz.mxue.overleaf
+version: 0.0.1
+description: Overleaf是一款开源的在线实时协作 LaTeX 编辑器。
+homepage: https://github.com/overleaf/overleaf
+author: overleaf
+application:
+  subdomain: overleaf
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://sharelatex.xyz.mxue.overleaf.lzcapp:80/
+services:
+  sharelatex:
+    image: registry.lazycat.cloud/mxuexxmy/sharelatex/sharelatex:3046aa526f5816c5
+    environment:
+      - OVERLEAF_APP_NAME=Overleaf Community Edition
+      - OVERLEAF_MONGO_URL=mongodb://mongo/sharelatex
+      - OVERLEAF_REDIS_HOST=redis
+      - REDIS_HOST=redis
+      - ENABLED_LINKED_FILE_TYPES=project_file,project_output_file
+      - ENABLE_CONVERSIONS=true
+      - EMAIL_CONFIRMATION_DISABLED=true
+      - SANDBOXED_COMPILES=true
+      - SANDBOXED_COMPILES_SIBLING_CONTAINERS=true
+      - SANDBOXED_COMPILES_HOST_DIR=/home/user/sharelatex_data/data/compiles
+    depends_on:
+      - mongo
+      - redis
+    binds:
+      - /lzcapp/var/overleaf:/var/lib/overleaf
+  mongo:
+    image: registry.lazycat.cloud/mxuexxmy/library/mongo:024d7077da98d6ff
+    environment:
+      - MONGO_INITDB_DATABASE=sharelatex
+    command: --replSet overleaf
+    binds:
+      - /lzcapp/var/db:/data/db
+      - /lzcapp/var/mongodb-init-replica-set.js:/docker-entrypoint-initdb.d/mongodb-init-replica-set.js
+    health_check:
+      test:
+        - echo 'db.stats().ok' | mongosh localhost:27017/test --quiet
+  redis:
+    image: registry.lazycat.cloud/mxuexxmy/library/redis:06fd428dff5ba6ea
+    binds:
+      - /lzcapp/var/data:/data
